@@ -6,7 +6,7 @@ class Pokemon(ABC):
         self.name =  name
         self.level =  5
         self.hp =  100
-        self.typer =  Pokemon.elements[typer]
+        self.typer =  typer
     
     def level_up(self):
         self.level += 1
