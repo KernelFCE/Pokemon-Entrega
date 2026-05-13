@@ -1,20 +1,34 @@
 from abc import ABC,abstractmethod
+from random import randint
+from . import is_Efective
 
 class Pokemon(ABC):
 
     def __init__(self,name, typer):
         self.name =  name
-        self.level =  5
-        self.hp =  100
+        self.level =  randint(1,10)
+        self.hp =  randint(80,120)
+        self.power = self.level * 5 + randint(5,15)
         self.typer =  typer
     
     # Subir de nivel
     def level_up(self):
         self.level += 1
+        self.power += 5
 
-    # atacar
-    def attack(self):
+    # atacar: lanza un ataque y luego lo resive otro
+    def attack(self, other):
         print(f"{self.name} hiso un ataque basico")
+        damage = 1
+        if not is_Efective(self,other) == 0:
+            damage = 1.5 if is_Efective == 1 else 0.5
+        other.recibe(self.power * damage)
+    
+    # Rescibe el ataque
+    def recibe (self, power):
+        self.hp -= power
+        if not self.is_life():
+            print("pokemon debilitado")
 
     # verifica si esta vivo    
     def is_life (self):
