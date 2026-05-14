@@ -1,6 +1,6 @@
 from abc import ABC,abstractmethod
 from random import randint
-from . import is_Efective
+from .element import is_Efective as is_eft
 
 class Pokemon(ABC):
 
@@ -20,9 +20,12 @@ class Pokemon(ABC):
     def attack(self, other):
         print(f"{self.name} hiso un ataque basico")
         damage = 1
-        if not is_Efective(self,other) == 0:
-            damage = 1.5 if is_Efective == 1 else 0.5
+        if not is_eft(self.typer,other.typer) == 0:
+            damage = 1.5 if is_eft(self.typer,other.typer) == 1 else 0.5
         other.recibe(self.power * damage)
+
+        if not other.is_life():
+            self.level_up()
     
     # Rescibe el ataque
     def recibe (self, power):
@@ -36,9 +39,9 @@ class Pokemon(ABC):
 
     # Metodo personalizado para el ataque especial 
     @abstractmethod
-    def special_attack(self):
+    def special_attack(self,energy):
         pass
 
     # Visualizar los stats del pokemon
     def __str__ (self):
-        return f"{self.name}\n level:{self.level}\n hp:{self.hp}\n tipo:{self.typer}"
+        return f"{self.name}\n level:{self.level}\n hp:{self.hp}\n Ataque:{self.power}\n tipo:{self.typer}"

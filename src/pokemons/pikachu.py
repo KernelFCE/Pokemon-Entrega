@@ -6,7 +6,7 @@ class Pikachu(Pokemon):
         self.energy = 50
 
     def special_attack(self):
-        self.impactTrueno()
+        return super().special_attack(normal, special, energy, miner)
     
     def impactTrueno (self):
         if self.energy >= 20:

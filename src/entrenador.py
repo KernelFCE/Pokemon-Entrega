@@ -40,3 +40,15 @@ class Trainer:
     def view_team (self):
         for index, p in enumerate(self.pokms):
             print(f"pokemon:{index} -> {p}")
+
+    def action(self):
+        while True:
+            act = input("(n)normal||(s)special")
+            if not act in ("n","s"):
+                print("invalido")
+                continue
+            break
+        if act == "n":
+            self.pokm.attack()
+        else:
+            self.pokm.special_attack()
